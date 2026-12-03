@@ -64,9 +64,30 @@ Use this to find **gaps** in a finished review. It is not a required structure: 
 13. **Open questions**: what is still not understood
 14. **Authorship and research context**: contribution statements, acknowledgements, follow-up work
 
+## Growth ladder
+
+The reviews are practice for a Research Engineer role. This ladder grades **one review** with a single overall rung, so progress shows across reviews. It adapts the habits in [Teki's guide](https://www.sundeepteki.org/advice/anthropic-research-engineer-interview-2026) (§3 and §6) to written reviews of any paper, not only Anthropic's. The order is Luqman's priority, not the guide's timeline.
+
+Rungs are cumulative: a review sits at the highest rung whose criteria, **and every rung below it**, are substantially met. Minor lapses are fine. A rung isn't missed for want of polish. The goal is to see progress, not to reach perfection before publishing.
+
+**Publishing gate: L2 minimum.** A review isn't published until its latest grade is at least L2 (Accurate reader), graded on the exact text being published. A factually wrong reading of a paper, made public, works against the goal. Anything above L2 is optional before publishing.
+
+| Rung | Name | Criteria (written in the review itself) |
+|---|---|---|
+| L1 | Summariser | Restates what the paper does. Little or no evaluation. |
+| L2 | Accurate reader | The setup, central claim, metric and baseline are stated correctly, with no misreading of the headline result. Claims about the paper can be located in it. |
+| L3 | Critic | Says what the paper **fails to prove**, with locations: weak design choices, unfair or missing comparisons, overreach. Gives at least one plausible alternative explanation for the main result. Keeps the paper's claims separate from the reviewer's own views. |
+| L4 | Calibrated critic | Uncertainty is written in: confidence matches the evidence, it is clear what is known, believed and unknown, and the review names what would resolve the main uncertainties. No confident speculation filling gaps. After a critique, revisions show updating for stated reasons, both accepted and rejected points (needs at least one earlier critique run). |
+| L5 | Experimentalist | Proposes concrete experiments that would **tell the authors' hypothesis apart from the alternative**, or falsify it, plus what a replication would need. Takes a defended position on whether the direction is worth pursuing (research taste), not just "interesting". |
+| L6 | Researcher | Runs something: reimplements part of the method, reproduces a result, or runs one of the proposed experiments, with code or a notebook alongside the review. Places the work among related and follow-up research. |
+
+Reading habit (the guide's months 1–2) isn't a rung. It shows up as the cadence of entries in the progress log.
+
+**Grading output.** `/lit:critique` grades on every run. The grade goes into the review as `<!-- critic grade ... -->` comments, and an entry is appended to `reviews/_progress.yml` (committed, not rendered). An entry has `date`, `review`, `run`, `stage` (`draft` or `final`), `rung`, `name`, `met` (evidence for the rung, with quotes or locations), `next` (which criterion of the next rung is missing, described in rubric terms only, never as content to add), `counts` (critique points, major/minor) and `sha` (SHA-256 of the review file with every `<!-- critic` line removed, so `/lit:publish` can tell whether the text changed after grading).
+
 ## Conventions
 
-- Reviews: `reviews/<YYYY-MM-DD>-<slug>/index.md`, with optional `code/`, notebooks and figures alongside. Frontmatter: `title`, `paper_title`, `authors`, `venue` (e.g. "arXiv 2026"), `link`, `code_data`, `area`, `date` (date reviewed), `categories: [paper-review, <area>]`, `draft: true` until published.
+- Reviews: `reviews/<YYYY-MM-DD>-<slug>/index.md`, with optional `code/`, notebooks and figures alongside. Frontmatter: `title`, `paper_title`, `paper_authors` (strings, or `name` + optional `linkedin`/`scholar` URLs; not `authors`, which Quarto treats as the post author), `venue` (e.g. "arXiv 2026"), `link`, `code_data`, `area`, `date` (date reviewed), `categories: [paper-review, <area>]`, `draft: true` until published.
 - Essays: `posts/<YYYY-MM-DD>-<slug>/index.md`.
 - Reading list: `reviews/reading-list.yml`, shown at the bottom of the Paper reviews page. Fields: `title`, `authors`, `venue`, `path` (paper link), `added`, `why`. `why` is optional; when present it is always Luqman's words. An entry is removed when its review is published.
 - BibTeX: `references.bib`, keys `<firstauthor><year><firstword>` (e.g. `jayaram2026towards`). Cite with `[@key]`.
