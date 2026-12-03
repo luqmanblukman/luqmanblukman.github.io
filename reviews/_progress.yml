@@ -1,0 +1,23 @@
+# Growth-ladder grades from /lit:critique (see "Growth ladder" in AGENTS.md). One entry per critique run; not rendered.
+- date: 2026-11-12
+  review: reviews/2026-11-09-investigationworlds/index.md
+  run: 1
+  stage: draft
+  rung: 1
+  name: Summariser
+  met: "Restates the setup (synthetic documents, attorney validation per §2.4, frontier-model evaluation per §4.1) with little evaluation beyond 'novel, innovative and interesting'."
+  next: "L2 not met: headline result misread (§4.1); metric and baseline not stated (§3.1, §4.1); some claims about the paper not locatable in it (§2.4)."
+  counts: {major: 18, minor: 12}
+  sha: 4a8812e5d87aae41a17b97f3abe4281d8bf409c3de3dd6da7475f74c679df2e9
+
+- date: 2026-11-12
+  review: reviews/2026-11-09-investigationworlds/index.md
+  run: 2
+  stage: draft
+  rung: 1
+  name: Summariser
+  met: "Restates the setup in prose (synthetic documents grounded in court cases, attorney review per §2.4, evaluation of frontier models per §4.1) with little evaluation beyond 'novel, innovative and interesting'."
+  next: "L2 not met: headline result misread (§4.1); metric and baseline not stated (§3.1, §4.1); setup and central claim not stated correctly; several claims about the paper not locatable in it (§2.4, App. D.1)."
+  counts: {major: 12, minor: 19}
+  sha: 4a8812e5d87aae41a17b97f3abe4281d8bf409c3de3dd6da7475f74c679df2e9
+
