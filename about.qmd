@@ -43,6 +43,8 @@ Lately my work has moved towards applied AI. I started by building an LLM-based 
 
 My next goal is to become a research engineer: someone who can read a paper critically, reproduce what it claims, and turn the parts that hold up into systems people can rely on. The blog and the paper reviews are where I practise that in public. Treat them as a record of learning, not finished research.
 
+My focus areas are to research the systems foundations of reliable, long-running AI agents: how agents manage state and memory, coordinate tools and models, operate under resource constraints, and maintain performance across extended tasks.
+
 ## Mentorship & Advocacy
 
 ```{=html}

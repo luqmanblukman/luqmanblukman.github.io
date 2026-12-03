@@ -20,8 +20,6 @@ listing:
     fields: [date, title, categories, original]
 ---
 
-<!-- TODO(Luqman): the hero eyebrow, headline and intro below are placeholders. Write your own. -->
-
 ```{=html}
 <section class="home-hero"><div class="inner">
   <div class="eyebrow">Backend engineer · Applied AI × distributed systems</div>
