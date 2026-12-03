@@ -21,3 +21,10 @@
   counts: {major: 12, minor: 19}
   sha: 4a8812e5d87aae41a17b97f3abe4281d8bf409c3de3dd6da7475f74c679df2e9
 
+- date: 2026-12-03
+  review: reviews/2026-11-09-investigationworlds/index.md
+  stage: final
+  rung: null
+  name: ungraded
+  gate: "waived by Luqman; published text not graded. Last grade L1 Summariser (run 2) on the first draft, archived at reviews/_archive/2026-11-09-investigationworlds-v1.md."
+  sha: 039b5d04e4c43c854a4f1cef1c0290985a18d99e18b2ec95fb18bddde433fdaa

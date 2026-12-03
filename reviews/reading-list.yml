@@ -9,12 +9,6 @@
   added: 2026-11-06
   why: "I am interested to find out how they did it and if can be applied to any model. If so, can we improve a model's performance for Legal work."
 
-- title: "InvestigationWorlds: An Agentic Environment for Legal Investigation"
-  authors: "Sun et al."
-  venue: "NeurIPS 2026 (Evaluations & Datasets)"
-  path: "https://arxiv.org/abs/2610.04129"
-  added: 2026-11-06
-
 - title: "CorporateBench: Large-Scale Q&A Benchmarking with Temporal Knowledge Bases"
   authors: "Hamilton et al."
   venue: "EMNLP 2026 Findings"
