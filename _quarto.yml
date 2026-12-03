@@ -49,5 +49,6 @@ format:
     link-citations: true
     filters:
       - mermaid-fences.lua
+      - paper-card.lua
     include-before-body: _ticker.html
     include-after-body: mermaid.html

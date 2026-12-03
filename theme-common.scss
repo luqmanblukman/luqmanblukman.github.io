@@ -238,3 +238,24 @@ pre, code { border-radius: 4px; }
   .logo-wall-row { animation: none; }
 }
 @media (max-width: 600px) { .logo-wall { --tile-w: 160px; --tile-h: 64px; --gap: 1.25rem; } }
+
+// ---------- paper card (review pages; injected by paper-card.lua) ----------
+.paper-card {
+  border-top: 1px solid $border-color;
+  border-bottom: 1px solid $border-color;
+  padding: 0.9rem 0;
+  margin: 0 0 2rem;
+  p { margin: 0.25rem 0 0; }
+  .paper-card-title { font-weight: 500; }
+  .paper-card-venue { color: $text-muted; font-size: 0.9rem; }
+  .paper-card-authors { font-size: 0.9rem; line-height: 1.9; }
+  .paper-card-author { white-space: nowrap; }
+  .paper-card-icon {
+    margin-left: 0.3rem;
+    color: $text-muted;
+    text-decoration: none;
+    font-size: 0.8rem;
+    &:hover, &:focus-visible { color: $link-color; }
+  }
+  .sep { color: $text-muted; }
+}
