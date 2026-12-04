@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: _site
+  # luq-tchi (About page, Pet tab) is served by its own repo's GitHub Pages; this copies a local
+  # checkout in for preview, and does nothing in CI.
+  post-render: scripts/local-luq-tchi.sh
   resources:
     - llms.txt
     - google504ffddf934f426b.html
@@ -29,9 +32,6 @@ website:
       - icon: linkedin
         href: https://www.linkedin.com/in/luqmanblukman/
         aria-label: LinkedIn
-      - icon: medium
-        href: https://luqmanblukman.medium.com/
-        aria-label: Medium
       - icon: github
         href: https://github.com/luqmanblukman
         aria-label: GitHub

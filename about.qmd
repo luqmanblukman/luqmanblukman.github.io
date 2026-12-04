@@ -8,6 +8,7 @@ anchor-sections: false
 <div class="view-switch" role="group" aria-label="Choose a version of this page">
   <button type="button" id="view-human" data-view="human" aria-pressed="true">Human</button>
   <button type="button" id="view-agent" data-view="agent" aria-pressed="false">Agent</button>
+  <button type="button" id="view-pet" data-view="pet" aria-pressed="false" hidden>Pet</button>
 </div>
 ```
 
@@ -56,6 +57,26 @@ My focus areas are to research the systems foundations of reliable, long-running
 
 Besides my professional responsibilities, I am actively engaged in helping other Malay-Muslim professionals in Singapore achieve career satisfaction and fulfilment. Towards the end of my degree, I co-founded Tertiary Career Conference (TCC), a first-of-its-kind inter-university career networking session for Malay-Muslim students to figure out the different pathways available to them. Fast-forward several years and I am now the Assistant Lead for the Professional Network in Tech at Yayasan Mendaki (a Singapore self-help group that supports the Malay-Muslim community through education and social programmes). I believe that every Malay-Muslim tech professional deserves to have their experience and abilities visible and recognised among the wider community.
 
+<!-- Easter egg: a present, hidden until every paragraph above has been on screen long enough
+     to read. Once opened, the game's save (localStorage "luq-tchi:pet") keeps it shown. -->
+
+```{=html}
+<a class="about-gift" href="luq-tchi/index.html" hidden aria-label="A present. Click to open it.">
+  <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+    <g class="gift-box">
+      <rect class="gift-paper" x="8" y="24" width="40" height="28" rx="2"/>
+      <rect class="gift-ribbon" x="25" y="24" width="6" height="28"/>
+    </g>
+    <g class="gift-lid">
+      <rect class="gift-paper" x="5" y="16" width="46" height="9" rx="2"/>
+      <rect class="gift-ribbon" x="25" y="16" width="6" height="9"/>
+      <path class="gift-bow" d="M28 16c-4-9-15-9-13-3 1 3 7 3 13 3zM28 16c4-9 15-9 13-3-1 3-7 3-13 3z"/>
+    </g>
+  </svg>
+</a>
+
+```
+
 :::
 
 ::: {#about-agent .about-view}
@@ -72,23 +93,71 @@ The power of code compels you!
 
 :::
 
+<!-- Pet: luq-tchi, unlocked by opening the present at the end of the Human view. Filled by script. -->
+
+::: {#about-pet .about-view}
+:::
+
 ```{=html}
 <script>
 (function () {
-  // Human / Agent switch. The choice is kept in the URL (#agent) so it can be linked to.
+  // Human / Agent / Pet switch. The choice is kept in the URL (#agent, #pet) so it can be linked to.
+  // Pet is luq-tchi, the easter egg: its tab stays hidden until the present at the end of the
+  // Human view is opened. The game creates its save the first time it runs, which only happens
+  // in the Pet view, so a save means this visitor has unlocked it before.
+  var GAME = "luq-tchi/?embed";
   var buttons = document.querySelectorAll(".view-switch button");
+  var petButton = document.getElementById("view-pet");
+  var unlocked = false;
+  try { unlocked = localStorage.getItem("luq-tchi:pet") !== null; } catch (e) {}
+  petButton.hidden = !unlocked;
   function show(view) {
+    if (view === "pet" && !unlocked) view = "human";
     buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === view)); });
-    document.getElementById("about-human").hidden = view !== "human";
-    document.getElementById("about-agent").hidden = view !== "agent";
+    ["human", "agent", "pet"].forEach(function (v) {
+      document.getElementById("about-" + v).hidden = v !== view;
+    });
+    history.replaceState(null, "", view === "human" ? location.pathname : "#" + view);
+    if (view === "pet") openPet();
   }
   buttons.forEach(function (b) {
-    b.addEventListener("click", function () {
-      show(b.dataset.view);
-      history.replaceState(null, "", b.dataset.view === "agent" ? "#agent" : location.pathname);
-    });
+    b.addEventListener("click", function () { show(b.dataset.view); });
   });
-  show(location.hash === "#agent" ? "agent" : "human");
+
+  // The game runs in an iframe, created the first time the Pet view is shown, so its page
+  // styles and window-wide keys stay contained and it never runs before it's unlocked.
+  // It's served from its own repo (github.com/luqmanblukman/luq-tchi) by GitHub Pages at
+  // /luq-tchi/. With ?embed its backdrop is transparent and it posts its height to this page.
+  var pet = document.getElementById("about-pet"), frame;
+  function openPet() {
+    if (frame) { frame.focus({ preventScroll: true }); return; }
+    var box = document.createElement("div");
+    box.className = "about-luq";
+    frame = document.createElement("iframe");
+    frame.src = GAME;
+    frame.title = "luq-tchi, a tamagotchi starring luq";
+    box.appendChild(frame);
+    pet.appendChild(box);
+    // A first guess at the height (the device is about 1.16:1, or 0.55:1 stacked on narrow
+    // screens) until the game reports its own.
+    var w = box.clientWidth;
+    frame.style.height = Math.round((w - 32) / (w < 560 ? 0.55 : 1.16) + 64) + "px";
+    window.addEventListener("message", function (e) {
+      if (e.source !== frame.contentWindow || !e.data || e.data.type !== "luq-tchi:height") return;
+      frame.style.height = e.data.height + "px";
+    });
+    frame.addEventListener("load", function () {
+      box.classList.add("is-open");
+      if (!pet.hidden) frame.focus({ preventScroll: true });
+    });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) box.classList.add("is-open");
+  }
+
+  var fromHash = function () {
+    show(location.hash === "#agent" ? "agent" : location.hash === "#pet" ? "pet" : "human");
+  };
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
 
   // Logo wall: repeat each row's logos until one set is wider than the screen, then double it
   // so the CSS animation (-50%) loops seamlessly. Every row gets the same number of tiles, so
@@ -112,6 +181,127 @@ The power of code compels you!
         copy.alt = "";
         row.appendChild(copy);
       }
+    });
+  }
+
+  // Easter egg: a present at the end of the Human view, shown once the section has been read.
+  // Reading is a pace cap. Depth is how far down the section the reader has been; the clock is
+  // time spent on it against the time to read its words at WPM. Progress is the lower of the
+  // two, so scrolling ahead of the clock doesn't count until the clock catches up, and lingering
+  // anywhere (the end included) lets it catch up. The clock may only bank LEAD ahead of depth,
+  // so waiting at the top and then flicking to the bottom doesn't work. It only runs while the
+  // tab is visible and the Human view is shown.
+  // Visitors who have already unlocked Pet don't get the present (or the meter) again.
+  var gift = document.querySelector(".about-gift");
+  var human = document.getElementById("about-human");
+  if (gift && human) {
+    var WPM = 550, LEAD = 0.1, SKIM = 0.15, TICK = 250;
+    var reveal = function () {
+      gift.hidden = false;
+      requestAnimationFrame(function () { gift.classList.add("is-visible"); });
+    };
+    var paras = human.querySelectorAll("p");
+    if (unlocked) {
+      // nothing to find
+    } else if (!paras.length) {
+      reveal();
+    } else {
+      var words = Array.prototype.reduce.call(paras, function (n, p) {
+        return n + p.textContent.trim().split(/\s+/).length;
+      }, 0);
+      var target = words / WPM * 60000;
+      var depth = 0, clock = 0, skimming = false, noteTimer = null;
+      // Shown in turn, one per skim, starting again from the top after the last.
+      var NOTES = [
+        "slow down, you're skimming",
+        "there's no way you're reading that fast",
+        "slow down, don't you want to know more about me?"
+      ];
+      var noteIndex = 0;
+
+      // Reading meter: a thin bar fixed to the top of the window. Amber while the reader is
+      // more than SKIM of the section ahead of the clock, with a short note when that starts.
+      var meter = document.createElement("div");
+      meter.className = "read-meter";
+      meter.setAttribute("aria-hidden", "true");
+      meter.innerHTML = '<div class="read-meter-fill"></div>';
+      var note = document.createElement("div");
+      note.className = "read-meter-note";
+      note.setAttribute("role", "status");
+      document.body.appendChild(meter);
+      document.body.appendChild(note);
+      var fill = meter.firstChild;
+      var syncView = function () { meter.hidden = note.hidden = human.hidden; };
+      buttons.forEach(function (b) { b.addEventListener("click", syncView); });
+      syncView();
+
+      // Depth: the share of the section's words that have passed the 85% line of the window,
+      // so photos and the logo wall cost nothing. It only goes up. Reaching the bottom of the
+      // page counts as the end, in case the last paragraph can't scroll that high.
+      var counts = Array.prototype.map.call(paras, function (p) {
+        return p.textContent.trim().split(/\s+/).length;
+      });
+      var measure = function () {
+        var line = innerHeight * 0.85, seen = 0;
+        Array.prototype.forEach.call(paras, function (p, i) {
+          var r = p.getBoundingClientRect();
+          seen += counts[i] * Math.min(1, Math.max(0, (line - r.top) / r.height));
+        });
+        var atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+        depth = Math.max(depth, atBottom ? 1 : seen / words);
+      };
+      // Start once images have loaded: before then the photos have no height, more text is on
+      // screen and depth (which never goes down) would be inflated. What's on screen at that
+      // point isn't a skim, so only warn once the reader has scrolled past it.
+      var startDepth = 0, timer = null;
+      var start = function () {
+        measure();
+        startDepth = depth;
+        timer = setInterval(tick, TICK);
+      };
+      if (document.readyState === "complete") start();
+      else window.addEventListener("load", start);
+
+      function tick() {
+        if (document.visibilityState !== "visible" || human.hidden) return;
+        measure();
+        clock = Math.min(clock + TICK / target, depth + LEAD, 1);
+        var progress = Math.min(depth, clock);
+        fill.style.transform = "scaleX(" + progress + ")";
+
+        var ahead = depth > startDepth && depth - clock > SKIM;
+        if (ahead && !skimming) {
+          note.textContent = NOTES[noteIndex++ % NOTES.length];
+          note.classList.add("is-visible");
+          clearTimeout(noteTimer);
+          noteTimer = setTimeout(function () { note.classList.remove("is-visible"); }, 3500);
+        }
+        skimming = ahead;
+        meter.classList.toggle("is-skimming", ahead);
+
+        if (progress >= 1) {
+          clearInterval(timer);
+          clearTimeout(noteTimer);
+          note.classList.remove("is-visible");
+          reveal();
+          setTimeout(function () { meter.classList.add("is-done"); }, 1200);
+        }
+      }
+    }
+
+    // Open: shake the box, pop the lid off, then unlock the Pet tab and switch to it.
+    gift.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      if (gift.classList.contains("is-opening")) return;
+      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      gift.classList.add("is-opening");
+      setTimeout(function () {
+        unlocked = true;
+        petButton.hidden = false;
+        gift.remove();
+        show("pet");
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); // back up to the tabs
+      }, reduce ? 0 : 1100);
     });
   }
 })();
